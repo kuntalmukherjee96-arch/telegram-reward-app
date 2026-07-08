@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>টেলিগ্রাম রিওয়ার্ড অ্যাপ</title>
+    <title>টেলিগ্রাম রিওয়ার্ড অ্যাপ</title>
     <style>
         /* প্রিমিয়াম টেলিগ্রাম ডার্ক থিম ডিজাইন */
         * {
@@ -24,7 +24,7 @@
         }
 
         .app-container {
-            background-color: #202b36; /* কার্ড ব্যাকগ্রাউন্ড */
+            background-color: #202b36; /* CARD ব্যাকগ্রাউন্ড */
             width: 100%;
             max-width: 400px; /* মোবাইল স্ক্রিন সাইজ */
             border-radius: 16px;
@@ -143,7 +143,7 @@
         <div class="profile-section">
             <h2>👋 স্বাগতম, ইউজার!</h2>
             <div class="balance-box">
-                <p>আপনার মোট পয়েন্ট</p>
+                <p>আপনার মোট পয়েন্ট</p>
                 <h1 id="user-points">0</h1>
             </div>
         </div>
@@ -151,57 +151,64 @@
         <!-- টাস্ক কার্ড -->
         <div class="section-card">
             <h3>🎯 দৈনিক টাস্ক (Daily Tasks)</h3>
-            <p>নিচের বোতামে ক্লিক করে ভিডিও বিজ্ঞাপনটি সম্পূর্ণ দেখুন এবং সাথে সাথে আপনার ওয়ালেটে পয়েন্ট যোগ করুন।</p>
-            <button class="btn-task">🎬 বিজ্ঞাপন দেখুন (+১০ পয়েন্ট)</button>
+            <p>নিচের বোতামে ক্লিক করে ভিডিও বিজ্ঞাপনটি সম্পূর্ণ দেখুন এবং সাথে সাথে আপনার ওয়ালেটে পয়েন্ট যোগ করুন।</p>
+            <button class="btn-task">🎬 বিজ্ঞাপন দেখুন (+১০ পয়েন্ট)</button>
         </div>
 
         <!-- উইথড্র কার্ড -->
         <div class="section-card">
             <h3>💰 টাকা তুলুন (Withdraw)</h3>
-            <p>মিনিমাম উইথড্রয়াল মাত্র ১০ টাকা (১০০০ পয়েন্ট)। আপনার UPI আইডি দিয়ে রিকোয়েস্ট করুন।</p>
+            <p>মিনিমাম উইথড্রয়াল মাত্র ১০ টাকা (১০০০ পয়েন্ট)। আপনার UPI আইডি দিয়ে রিকোয়েস্ট করুন।</p>
             <input type="text" placeholder="আপনার UPI ID দিন (যেমন: username@apl)">
-            <button class="btn-withdraw">🚀 পেমেন্ট রিকোয়েস্ট পাঠান</button>
+            <button class="btn-withdraw">🚀 পেমেন্ট রিকোয়েস্ট পাঠান</button>
         </div>
 
     </div>
-<script>
+
+    <script>
         // ১. এইচটিএমএল এলিমেন্টগুলোকে কোডের সাথে যুক্ত করা
         let points = 0;
         const pointsDisplay = document.getElementById('user-points');
         const taskButton = document.querySelector('.btn-task');
         const withdrawButton = document.querySelector('.btn-withdraw');
 
-        // ২. বিজ্ঞাপন দেখার লজিক
+        // ২. Ad-Maven স্মার্টলিংক সেট করা হলো
+        const adMavenSmartLink = "https://whatdidheseehe.com?2DkBN=1421055";
+
+        // ৩. বিজ্ঞাপন দেখার লজিক
         taskButton.addEventListener('click', () => {
-            // বোতামটি সাময়িকভাবে ডিজেবল করে দেওয়া যাতে বারবার ক্লিক না করা যায়
+            // নতুন ট্যাবে বিজ্ঞপ্তির লিঙ্ক ওপেন করা হবে
+            window.open(adMavenSmartLink, '_blank');
+
+            // বোতামটি সাময়িকভাবে ডিজেবল করে দেওয়া যাতে বারবার ক্লিক না করা যায়
             taskButton.disabled = true;
             taskButton.innerText = "⏳ বিজ্ঞাপন চলছে (৫ সেকেন্ড)...";
             taskButton.style.backgroundColor = "#556575";
 
             // ৫ সেকেন্ড (৫০০০ মিলিসেকেন্ড) পর এই কাজগুলো হবে
             setTimeout(() => {
-                points += 10; // পয়েন্ট ১০ বাড়ানো হলো
-                pointsDisplay.innerText = points; // স্ক্রিনে পয়েন্ট আপডেট করা হলো
+                points += 10; // পয়েন্ট ১০ বাড়ানো হলো
+                pointsDisplay.innerText = points; // স্ক্রিনে পয়েন্ট আপডেট করা হলো
                 
-                alert("🎉 অভিনন্দন! আপনি ১০ পয়েন্ট পেয়েছেন।");
+                alert("🎉 অভিনন্দন! আপনি ১০ পয়েন্ট পেয়েছেন।");
 
-                // বোতামটি আবার আগের মতো করে দেওয়া
+                // বোতামটি আবার আগের মতো করে দেওয়া
                 taskButton.disabled = false;
-                taskButton.innerText = "🎬 বিজ্ঞাপন দেখুন (+১০ পয়েন্ট)";
+                taskButton.innerText = "🎬 বিজ্ঞাপন দেখুন (+১০ পয়েন্ট)";
                 taskButton.style.backgroundColor = "#2ea6ff";
             }, 5000); 
         });
 
-        // ৩. উইথড্র বোতামের লজিক (বেসিক চেক)
+        // ৪. উইথড্র বোতামের লজিক (বেসিক চেক)
         withdrawButton.addEventListener('click', () => {
             const upiInput = document.querySelector('input[type="text"]').value;
             
             if (upiInput.trim() === "") {
-                alert("❌ দয়া করে আপনার UPI ID দিন!");
+                alert("❌ দয়া করে আপনার UPI ID দিন!");
             } else if (points < 1000) {
-                alert("❌ আপনার পর্যাপ্ত পয়েন্ট নেই! মিনিমাম ১০০০ পয়েন্ট প্রয়োজন।");
+                alert("❌ আপনার পর্যাপ্ত পয়েন্ট নেই! মিনিমাম ১০০০ পয়েন্ট প্রয়োজন।");
             } else {
-                alert("🚀 আপনার পেমেন্ট রিকোয়েস্ট সফল হয়েছে! ২৪ ঘণ্টার মধ্যে টাকা পাঠিয়ে দেওয়া হবে।");
+                alert("🚀 আপনার পেমেন্ট রিকোয়েস্ট সফল হয়েছে! ২৪ ঘণ্টার মধ্যে টাকা পাঠিয়ে দেওয়া হবে।");
             }
         });
     </script>
