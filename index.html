@@ -148,14 +148,14 @@
             </div>
         </div>
 
-        <!-- টাস্ক কার্ড -->
+        <!-- টাস্ক CARD -->
         <div class="section-card">
             <h3>🎯 দৈনিক টাস্ক (Daily Tasks)</h3>
-            <p>নিচের বোতামে ক্লিক করে ভিডিও বিজ্ঞাপনটি সম্পূর্ণ দেখুন এবং সাথে সাথে আপনার ওয়ালেটে পয়েন্ট যোগ করুন।</p>
+            <p>নিচের বোতামে ক্লিক করে বিজ্ঞাপনটি দেখুন। বিজ্ঞাপন চালু হলে ৫ সেকেন্ড পর আবার এই অ্যাপে ফিরে এসে আপনার পয়েন্ট বুঝে নিন।</p>
             <button class="btn-task">🎬 বিজ্ঞাপন দেখুন (+১০ পয়েন্ট)</button>
         </div>
 
-        <!-- উইথড্র কার্ড -->
+        <!-- উইথড্র CARD -->
         <div class="section-card">
             <h3>💰 টাকা তুলুন (Withdraw)</h3>
             <p>মিনিমাম উইথড্রয়াল মাত্র ১০ টাকা (১০০০ পয়েন্ট)। আপনার UPI আইডি দিয়ে রিকোয়েস্ট করুন।</p>
@@ -172,17 +172,17 @@
         const taskButton = document.querySelector('.btn-task');
         const withdrawButton = document.querySelector('.btn-withdraw');
 
-        // ২. Ad-Maven স্মার্টলিংক সেট করা হলো
+        // আপনার দেওয়া Ad-Maven স্মার্টলিংকটি সরাসরি সেট করে দেওয়া হলো
         const adMavenSmartLink = "https://whatdidheseehe.com?2DkBN=1421055";
 
-        // ৩. বিজ্ঞাপন দেখার লজিক
+        // ২. বিজ্ঞাপন দেখার ও অটো-রিটার্ন লজিক
         taskButton.addEventListener('click', () => {
-            // নতুন ট্যাবে বিজ্ঞপ্তির লিঙ্ক ওপেন করা হবে
-            window.open(adMavenSmartLink, '_blank');
+            // নতুন ট্যাবে বিজ্ঞপ্তির লিঙ্ক ওপেন করা হলো
+            const adWindow = window.open(adMavenSmartLink, '_blank');
 
-            // বোতামটি সাময়িকভাবে ডিজেবল করে দেওয়া যাতে বারবার ক্লিক না করা যায়
+            // বোতামটি সাময়িকভাবে ডিজেবল করে মেসেজ দেওয়া হলো
             taskButton.disabled = true;
-            taskButton.innerText = "⏳ বিজ্ঞাপন চলছে (৫ সেকেন্ড)...";
+            taskButton.innerText = "⏳ বিজ্ঞাপন চলছে... ৫ সেকেন্ড পর ফিরে আসুন";
             taskButton.style.backgroundColor = "#556575";
 
             // ৫ সেকেন্ড (৫০০০ মিলিসেকেন্ড) পর এই কাজগুলো হবে
@@ -190,7 +190,16 @@
                 points += 10; // পয়েন্ট ১০ বাড়ানো হলো
                 pointsDisplay.innerText = points; // স্ক্রিনে পয়েন্ট আপডেট করা হলো
                 
-                alert("🎉 অভিনন্দন! আপনি ১০ পয়েন্ট পেয়েছেন।");
+                alert("🎉 অভিনন্দন! আপনি ১০ পয়েন্ট পেয়েছেন। এখন অ্যাপ পেজে ফিরে যান।");
+
+                // বিজ্ঞাপন ট্যাবটি অটো-ক্লোজ করার চেষ্টা (ব্রাউজার পারমিশন দিলে বন্ধ হয়ে যাবে)
+                if (adWindow) {
+                    try {
+                        adWindow.close();
+                    } catch (e) {
+                        console.log("Auto-close blocked by browser policy");
+                    }
+                }
 
                 // বোতামটি আবার আগের মতো করে দেওয়া
                 taskButton.disabled = false;
@@ -199,7 +208,7 @@
             }, 5000); 
         });
 
-        // ৪. উইথড্র বোতামের লজিক (বেসিক চেক)
+        // ৩. উইথড্র বোতামের লজিক (বেসিক চেক)
         withdrawButton.addEventListener('click', () => {
             const upiInput = document.querySelector('input[type="text"]').value;
             
