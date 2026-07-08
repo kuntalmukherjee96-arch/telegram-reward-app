@@ -5,141 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>টেলিগ্রাম রিওয়ার্ড অ্যাপ</title>
     <style>
-        /* প্রিমিয়াম টেলিগ্রাম ডার্ক থিম ডিজাইন */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: #182533; /* টেলিগ্রাম ডার্ক ব্যাকগ্রাউন্ড */
-            color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 15px;
-        }
-
-        .app-container {
-            background-color: #202b36; /* CARD ব্যাকগ্রাউন্ড */
-            width: 100%;
-            max-width: 400px; /* মোবাইল স্ক্রিন সাইজ */
-            border-radius: 16px;
-            padding: 25px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-            border: 1px solid #2b394a;
-        }
-
-        .profile-section {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        .profile-section h2 {
-            font-size: 20px;
-            color: #2ea6ff; /* টেলিগ্রাম ব্লু */
-            margin-bottom: 15px;
-        }
-
-        .balance-box {
-            background: linear-gradient(135deg, #2f6ea5, #1d466c);
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.1);
-        }
-
-        .balance-box p {
-            font-size: 14px;
-            color: #b3d7ff;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 5px;
-        }
-
-        .balance-box h1 {
-            font-size: 36px;
-            font-weight: bold;
-        }
-
-        .section-card {
-            background-color: #182533;
-            padding: 18px;
-            border-radius: 12px;
-            margin-top: 20px;
-            border: 1px solid #2b394a;
-        }
-
-        .section-card h3 {
-            font-size: 16px;
-            color: #2ea6ff;
-            margin-bottom: 8px;
-        }
-
-        .section-card p {
-            font-size: 13px;
-            color: #a0b0c0;
-            margin-bottom: 15px;
-            line-height: 1.4;
-        }
-
-        /* প্রিমিয়াম বোতাম ডিজাইন */
-        button {
-            width: 100%;
-            background-color: #2ea6ff;
-            color: white;
-            border: none;
-            padding: 12px;
-            font-size: 15px;
-            font-weight: 600;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        button:hover {
-            background-color: #1a94f0;
-            transform: translateY(-1px);
-        }
-
-        button:active {
-            transform: translateY(1px);
-        }
-
-        /* ইনপুট বক্স ডিজাইন */
-        input[type="text"] {
-            width: 100%;
-            background-color: #202b36;
-            border: 1px solid #3b4e63;
-            color: white;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 14px;
-            margin-bottom: 12px;
-            outline: none;
-            transition: border 0.2s;
-        }
-
-        input[type="text"]:focus {
-            border-color: #2ea6ff;
-        }
-
-        .btn-withdraw {
-            background-color: #31b54c; /* গ্রিন বোতাম পেমেন্টের জন্য */
-        }
-
-        .btn-withdraw:hover {
-            background-color: #28993f;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #182533; color: #ffffff; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 15px; }
+        .app-container { background-color: #202b36; width: 100%; max-width: 400px; border-radius: 16px; padding: 25px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); border: 1px solid #2b394a; }
+        .profile-section { text-align: center; margin-bottom: 25px; }
+        .profile-section h2 { font-size: 20px; color: #2ea6ff; margin-bottom: 15px; }
+        .balance-box { background: linear-gradient(135deg, #2f6ea5, #1d466c); padding: 20px; border-radius: 12px; box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.1); }
+        .balance-box p { font-size: 14px; color: #b3d7ff; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+        .balance-box h1 { font-size: 36px; font-weight: bold; }
+        .section-card { background-color: #182533; padding: 18px; border-radius: 12px; margin-top: 20px; border: 1px solid #2b394a; }
+        .section-card h3 { font-size: 16px; color: #2ea6ff; margin-bottom: 8px; }
+        .section-card p { font-size: 13px; color: #a0b0c0; margin-bottom: 15px; line-height: 1.4; }
+        button { width: 100%; background-color: #2ea6ff; color: white; border: none; padding: 12px; font-size: 15px; font-weight: 600; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; }
+        button:hover { background-color: #1a94f0; }
+        input[type="text"] { width: 100%; background-color: #202b36; border: 1px solid #3b4e63; color: white; padding: 12px; border-radius: 8px; font-size: 14px; margin-bottom: 12px; outline: none; }
+        .btn-withdraw { background-color: #31b54c; }
+        .btn-withdraw:hover { background-color: #28993f; }
     </style>
 </head>
 <body>
 
     <div class="app-container">
-        
-        <!-- প্রোফাইল ও ব্যালেন্স -->
         <div class="profile-section">
             <h2>👋 স্বাগতম, ইউজার!</h2>
             <div class="balance-box">
@@ -148,76 +34,69 @@
             </div>
         </div>
 
-        <!-- টাস্ক CARD -->
         <div class="section-card">
             <h3>🎯 দৈনিক টাস্ক (Daily Tasks)</h3>
-            <p>নিচের বোতামে ক্লিক করে বিজ্ঞাপনটি দেখুন। বিজ্ঞাপন চালু হলে ৫ সেকেন্ড পর আবার এই অ্যাপে ফিরে এসে আপনার পয়েন্ট বুঝে নিন।</p>
+            <p>বিজ্ঞাপন দেখুন এবং প্রতি ১০ মিনিট পর পর পয়েন্ট অর্জন করুন।</p>
             <button class="btn-task">🎬 বিজ্ঞাপন দেখুন (+১০ পয়েন্ট)</button>
         </div>
 
-        <!-- উইথড্র CARD -->
         <div class="section-card">
             <h3>💰 টাকা তুলুন (Withdraw)</h3>
-            <p>মিনিমাম উইথড্রয়াল মাত্র ১০ টাকা (১০০০ পয়েন্ট)। আপনার UPI আইডি দিয়ে রিকোয়েস্ট করুন।</p>
-            <input type="text" placeholder="আপনার UPI ID দিন (যেমন: username@apl)">
+            <p>মিনিমাম উইথড্রয়াল ১০০০ পয়েন্ট।</p>
+            <input type="text" placeholder="আপনার UPI ID দিন">
             <button class="btn-withdraw">🚀 পেমেন্ট রিকোয়েস্ট পাঠান</button>
         </div>
-
     </div>
 
     <script>
-        // ১. এইচটিএমএল এলিমেন্টগুলোকে কোডের সাথে যুক্ত করা
-        let points = 0;
+        let points = localStorage.getItem('userPoints') ? parseInt(localStorage.getItem('userPoints')) : 0;
         const pointsDisplay = document.getElementById('user-points');
         const taskButton = document.querySelector('.btn-task');
         const withdrawButton = document.querySelector('.btn-withdraw');
+        
+        pointsDisplay.innerText = points;
 
-        // আপনার দেওয়া Ad-Maven স্মার্টলিংকটি সরাসরি সেট করে দেওয়া হলো
         const adMavenSmartLink = "https://whatdidheseehe.com?2DkBN=1421055";
 
-        // ২. বিজ্ঞাপন দেখার ও অটো-রিটার্ন লজিক
         taskButton.addEventListener('click', () => {
-            // নতুন ট্যাবে বিজ্ঞপ্তির লিঙ্ক ওপেন করা হলো
+            const lastClick = localStorage.getItem('lastClickTime');
+            const now = new Date().getTime();
+
+            if (lastClick && (now - lastClick) < 600000) { 
+                alert("⏳ আপনার টাস্ক শেষ হয়েছে। পরবর্তী টাস্কের জন্য ১০ মিনিট অপেক্ষা করুন।");
+                return;
+            }
+
             const adWindow = window.open(adMavenSmartLink, '_blank');
 
-            // বোতামটি সাময়িকভাবে ডিজেবল করে মেসেজ দেওয়া হলো
             taskButton.disabled = true;
-            taskButton.innerText = "⏳ বিজ্ঞাপন চলছে... ৫ সেকেন্ড পর ফিরে আসুন";
-            taskButton.style.backgroundColor = "#556575";
+            taskButton.innerText = "⏳ বিজ্ঞাপন চলছে... ৫ সেকেন্ড অপেক্ষা করুন";
 
-            // ৫ সেকেন্ড (৫০০০ মিলিসেকেন্ড) পর এই কাজগুলো হবে
             setTimeout(() => {
-                points += 10; // পয়েন্ট ১০ বাড়ানো হলো
-                pointsDisplay.innerText = points; // স্ক্রিনে পয়েন্ট আপডেট করা হলো
+                points += 10;
+                localStorage.setItem('userPoints', points);
+                localStorage.setItem('lastClickTime', new Date().getTime());
                 
-                alert("🎉 অভিনন্দন! আপনি ১০ পয়েন্ট পেয়েছেন। এখন অ্যাপ পেজে ফিরে যান।");
+                pointsDisplay.innerText = points;
+                alert("🎉 অভিনন্দন! আপনি ১০ পয়েন্ট পেয়েছেন।");
 
-                // বিজ্ঞাপন ট্যাবটি অটো-ক্লোজ করার চেষ্টা (ব্রাউজার পারমিশন দিলে বন্ধ হয়ে যাবে)
                 if (adWindow) {
-                    try {
-                        adWindow.close();
-                    } catch (e) {
-                        console.log("Auto-close blocked by browser policy");
-                    }
+                    try { adWindow.close(); } catch (e) {}
                 }
 
-                // বোতামটি আবার আগের মতো করে দেওয়া
                 taskButton.disabled = false;
                 taskButton.innerText = "🎬 বিজ্ঞাপন দেখুন (+১০ পয়েন্ট)";
-                taskButton.style.backgroundColor = "#2ea6ff";
             }, 5000); 
         });
 
-        // ৩. উইথড্র বোতামের লজিক (বেসিক চেক)
         withdrawButton.addEventListener('click', () => {
             const upiInput = document.querySelector('input[type="text"]').value;
-            
             if (upiInput.trim() === "") {
                 alert("❌ দয়া করে আপনার UPI ID দিন!");
             } else if (points < 1000) {
-                alert("❌ আপনার পর্যাপ্ত পয়েন্ট নেই! মিনিমাম ১০০০ পয়েন্ট প্রয়োজন।");
+                alert("❌ মিনিমাম ১০০০ পয়েন্ট প্রয়োজন।");
             } else {
-                alert("🚀 আপনার পেমেন্ট রিকোয়েস্ট সফল হয়েছে! ২৪ ঘণ্টার মধ্যে টাকা পাঠিয়ে দেওয়া হবে।");
+                alert("🚀 আপনার পেমেন্ট রিকোয়েস্ট সফল হয়েছে!");
             }
         });
     </script>
